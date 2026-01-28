@@ -1,0 +1,714 @@
+@use "sass:map";
+
+$colors: (
+  white: #ffffff,
+  black: #000000,
+  grey-200: #d8d8d8,
+  blue-100: #e5eaf1,
+  blue-50: #f6faff,
+);
+
+$spacing: (
+  100: 8px,
+  200: 16px,
+  300: 24px,
+  400: 32px,
+  500: 40px,
+  600: 48px,
+  800: 64px,
+  1000: 80px,
+);
+
+$text-presets: (
+  1: (
+    font: 300 72px/100% "Josefin Sans",
+    letter-spacing: 0px,
+  ),
+  2: (
+    font: 300 48px/100% "Josefin Sans",
+    letter-spacing: 0px,
+  ),
+  3: (
+    font: 300 40px/100% "Josefin Sans",
+    letter-spacing: 0px,
+  ),
+  4: (
+    font: 300 32px/100% "Josefin Sans",
+    letter-spacing: 0px,
+  ),
+  5: (
+    font: 300 24px/100% "Josefin Sans",
+    letter-spacing: 0px,
+  ),
+  6: (
+    font: 400 15px/165% "Alata",
+    letter-spacing: 0px,
+  ),
+  7: (
+    font: 400 14px/100% "Alata",
+    letter-spacing: 5px,
+  ),
+);
+
+body {
+  margin: 0;
+  background-color: map.get($colors, white);
+  padding: 0;
+  color: map.get($colors, black);
+  font-size: 15px;
+  font-family: "Alata", sans-serif;
+}
+
+.container {
+  padding: 0 map.get($spacing, 300);
+  max-width: 375px;
+}
+
+.menu__item:hover a {
+  border-bottom: 2px solid white;
+  padding-bottom: 8px;
+}
+
+.popup-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: map.get($colors, black);
+
+  .container {
+    padding-top: 40px;
+  }
+
+  &-btn {
+    cursor: pointer;
+    border: none;
+    background: none;
+
+    & img {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 160px;
+
+    &-img {
+      width: 144px;
+      height: 24px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  &__link {
+    color: map.get($colors, white);
+    font: map.get(map.get($text-presets, 5), font);
+    letter-spacing: map.get(map.get($text-presets, 5), letter-spacing);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  background-image: url("../images/mobile/image-hero.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding: map.get($spacing, 500) 0;
+  min-height: 100dvh;
+
+  .container {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__logo {
+    width: 144px;
+    height: 24px;
+  }
+
+  &__menu {
+    display: none;
+
+    &-btn {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+  }
+
+  &__title {
+    transform: translateY(-12px);
+    margin: auto 0px;
+    border: 2px solid map.get($colors, white);
+    padding: 18px 24px;
+
+    & h1 {
+      color: map.get($colors, white);
+      font: map.get(map.get($text-presets, 4), font);
+      letter-spacing: map.get(map.get($text-presets, 4), letter-spacing);
+      text-transform: uppercase;
+    }
+  }
+}
+
+.about {
+  margin: 96px 0;
+
+  &__content {
+    margin-top: 48px;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  &__title {
+    margin-bottom: 16px;
+    font: map.get(map.get($text-presets, 4), font);
+    letter-spacing: map.get(map.get($text-presets, 4), letter-spacing);
+    text-transform: uppercase;
+  }
+
+  &__description {
+    color: rgba(0, 0, 0, 50%);
+    font: map.get(map.get($text-presets, 6), font);
+    letter-spacing: map.get(map.get($text-presets, 6), letter-spacing);
+  }
+}
+
+.creations {
+  margin: 96px 0;
+  margin-bottom: 98px;
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__title {
+    margin-bottom: 48px;
+    font: map.get(map.get($text-presets, 4), font);
+    letter-spacing: map.get(map.get($text-presets, 4), letter-spacing);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  &__cards {
+    padding-left: 0;
+    list-style: none;
+
+    & a {
+      color: map.get($colors, white);
+      text-decoration: none;
+    }
+
+    li:nth-child(1) .creations__card {
+      background-image: url("../images/mobile/image-deep-earth.jpg");
+    }
+
+    li:nth-child(2) .creations__card {
+      background-image: url("../images/mobile/image-night-arcade.jpg");
+    }
+
+    li:nth-child(3) .creations__card {
+      background-image: url("../images/mobile/image-soccer-team.jpg");
+    }
+
+    li:nth-child(4) .creations__card {
+      background-image: url("../images/mobile/image-grid.jpg");
+    }
+
+    li:nth-child(5) .creations__card {
+      background-image: url("../images/mobile/image-from-above.jpg");
+    }
+
+    li:nth-child(6) .creations__card {
+      background-image: url("../images/mobile/image-pocket-borealis.jpg");
+    }
+
+    li:nth-child(7) .creations__card {
+      background-image: url("../images/mobile/image-curiosity.jpg");
+    }
+
+    li:nth-child(8) .creations__card {
+      background-image: url("../images/mobile/image-fisheye.jpg");
+    }
+  }
+
+  &__card {
+    display: flex;
+    position: relative;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    background-position: center;
+    background-size: cover;
+    padding: 20px;
+    min-height: 120px;
+    overflow: hidden;
+    color: white;
+
+    &::after {
+      position: absolute;
+      z-index: 1;
+      transition: background 0.3s ease;
+      inset: 0;
+      background: rgba(255, 255, 255, 0);
+      content: "";
+    }
+
+    &:hover::after {
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    > * {
+      position: relative;
+      z-index: 2;
+      transition: color 0.3s ease;
+    }
+
+    &:hover > * {
+      color: black;
+    }
+
+    &-title {
+      max-width: 127px;
+      font: map.get(map.get($text-presets, 5), font);
+      letter-spacing: map.get(map.get($text-presets, 5), letter-spacing);
+    }
+  }
+
+  &__all {
+    display: block;
+    align-self: center;
+    transition:
+      background 0.3s ease,
+      color 0.3s ease;
+    cursor: pointer;
+    margin-top: 8px;
+    border: 2px solid map.get($colors, black);
+    padding: 13px 36px;
+    color: map.get($colors, black);
+    font: map.get(map.get($text-presets, 7), font);
+    letter-spacing: map.get(map.get($text-presets, 7), letter-spacing);
+    text-align: center;
+    text-decoration: none;
+
+    &:hover {
+      background-color: map.get($colors, black);
+      color: map.get($colors, white);
+    }
+
+    &-top {
+      display: none;
+      transition:
+        background 0.3s ease,
+        color 0.3s ease;
+
+      &:hover {
+        background-color: map.get($colors, black);
+        color: map.get($colors, white);
+      }
+    }
+  }
+}
+
+.footer {
+  background-color: map.get($colors, black);
+  padding: 56px;
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+  }
+
+  &__menu {
+    margin: 40px 0;
+
+    & ul {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-left: 0;
+      list-style: none;
+      text-align: center;
+
+      & li a {
+        color: map.get($colors, white);
+        font: map.get(map.get($text-presets, 6), font);
+        letter-spacing: map.get(map.get($text-presets, 6), letter-spacing);
+        text-decoration: none;
+      }
+    }
+  }
+
+  &__links {
+    & ul {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      padding-left: 0;
+      list-style: none;
+    }
+  }
+
+  &__copyright {
+    margin-top: 16px;
+    color: rgba(255, 255, 255, 50%);
+    font: map.get(map.get($text-presets, 6), font);
+    letter-spacing: map.get(map.get($text-presets, 6), letter-spacing);
+    text-align: center;
+  }
+}
+
+@media (min-width: 375px) {
+  .container {
+    margin: 0 auto;
+  }
+
+  .hero {
+    &__title {
+      & h1 {
+        font: map.get(map.get($text-presets, 3), font);
+        letter-spacing: map.get(map.get($text-presets, 3), letter-spacing);
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0;
+    max-width: 608px;
+  }
+
+  .popup-menu {
+    .container {
+      padding-top: 64px;
+    }
+
+    &-btn {
+      & img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    &__logo {
+      margin-bottom: 127px;
+
+      &-img {
+        width: 192px;
+        height: 32px;
+      }
+    }
+  }
+
+  .hero {
+    background-image: url("../images/tablet/image-hero.jpg");
+    padding: map.get($spacing, 800) 0;
+
+    &__logo {
+      width: 192px;
+      height: 32px;
+    }
+
+    &__menu {
+      &-btn {
+        width: 32px;
+        height: 21px;
+
+        & img {
+          width: 100%;
+        }
+      }
+    }
+
+    &__title {
+      transform: translateY(25px);
+      padding: 40px;
+      padding-bottom: 20px;
+
+      & h1 {
+        font: map.get(map.get($text-presets, 1), font);
+        letter-spacing: map.get(map.get($text-presets, 1), letter-spacing);
+      }
+    }
+  }
+
+  .about {
+    &__content {
+      padding: 0;
+    }
+
+    &__title {
+      margin-bottom: 24px;
+      font: map.get(map.get($text-presets, 2), font);
+      letter-spacing: map.get(map.get($text-presets, 2), letter-spacing);
+    }
+  }
+
+  .creations {
+    margin-bottom: 85px;
+
+    &__title {
+      margin-bottom: 32px;
+      font: map.get(map.get($text-presets, 2), font);
+      letter-spacing: map.get(map.get($text-presets, 2), letter-spacing);
+    }
+
+    &__cards {
+      li:nth-child(1) .creations__card {
+        background-image: url("../images/tablet/image-deep-earth.jpg");
+      }
+
+      li:nth-child(2) .creations__card {
+        background-image: url("../images/tablet/image-night-arcade.jpg");
+      }
+
+      li:nth-child(3) .creations__card {
+        background-image: url("../images/tablet/image-soccer-team.jpg");
+      }
+
+      li:nth-child(4) .creations__card {
+        background-image: url("../images/tablet/image-grid.jpg");
+      }
+
+      li:nth-child(5) .creations__card {
+        background-image: url("../images/tablet/image-from-above.jpg");
+      }
+
+      li:nth-child(6) .creations__card {
+        background-image: url("../images/tablet/image-pocket-borealis.jpg");
+      }
+
+      li:nth-child(7) .creations__card {
+        background-image: url("../images/tablet/image-curiosity.jpg");
+      }
+
+      li:nth-child(8) .creations__card {
+        background-image: url("../images/tablet/image-fisheye.jpg");
+      }
+    }
+
+    &__card {
+      background-position: center;
+      background-size: cover;
+      padding: 20px;
+      padding-left: 37px;
+    }
+  }
+
+  .footer {
+    padding: 43.5px;
+
+    .hero__logo {
+      width: 144px;
+      height: 24px;
+    }
+
+    .container {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    &__menu {
+      margin: 0;
+      margin-top: 24px;
+
+      & ul {
+        flex-direction: row;
+      }
+    }
+
+    &__links {
+      & ul {
+        display: flex;
+        justify-content: end;
+        gap: 16px;
+        padding-left: 0;
+        list-style: none;
+      }
+    }
+
+    &__copyright {
+      margin-top: 24px;
+    }
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1110px;
+  }
+
+  .hero {
+    background-image: url("../images/desktop/image-hero.jpg");
+
+    &__menu {
+      display: block;
+      font: map.get(map.get($text-presets, 6), font);
+      letter-spacing: map.get(map.get($text-presets, 6), letter-spacing);
+
+      & ul {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+
+      & a {
+        color: map.get($colors, white);
+        text-decoration: none;
+      }
+
+      &-btn {
+        display: none;
+      }
+    }
+
+    &__title {
+      transform: translateY(25px);
+      padding-bottom: 20px;
+      width: 58.5%;
+    }
+  }
+
+  .about {
+    margin-top: 160px;
+    margin-bottom: 184px;
+
+    .container {
+      display: flex;
+      position: relative;
+      align-items: end;
+    }
+
+    &__image {
+      width: 66%;
+    }
+
+    &__content {
+      position: absolute;
+      right: 0;
+      background-color: map.get($colors, white);
+      padding: 0;
+      padding-top: 96px;
+      padding-left: 96px;
+      max-width: 541px;
+      max-height: 317px;
+      text-align: left;
+    }
+  }
+
+  .creations {
+    margin-bottom: 182px;
+
+    &__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    &__title {
+      margin-bottom: 80px;
+      text-align: left;
+    }
+
+    &__cards {
+      display: grid;
+      grid-template-rows: repeat(2, 1fr);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      height: 932px;
+
+      li:nth-child(1) .creations__card {
+        background-image: url("../images/desktop/image-deep-earth.jpg");
+      }
+
+      li:nth-child(2) .creations__card {
+        background-image: url("../images/desktop/image-night-arcade.jpg");
+      }
+
+      li:nth-child(3) .creations__card {
+        background-image: url("../images/desktop/image-soccer-team.jpg");
+      }
+
+      li:nth-child(4) .creations__card {
+        background-image: url("../images/desktop/image-grid.jpg");
+      }
+
+      li:nth-child(5) .creations__card {
+        background-image: url("../images/desktop/image-from-above.jpg");
+      }
+
+      li:nth-child(6) .creations__card {
+        background-image: url("../images/desktop/image-pocket-borealis.jpg");
+      }
+
+      li:nth-child(7) .creations__card {
+        background-image: url("../images/desktop/image-curiosity.jpg");
+      }
+
+      li:nth-child(8) .creations__card {
+        background-image: url("../images/desktop/image-fisheye.jpg");
+      }
+    }
+
+    &__card {
+      padding: 32px;
+      padding-left: 37px;
+      width: 100%;
+      height: 100%;
+
+      &-title {
+        max-width: 169px;
+        font: map.get(map.get($text-presets, 4), font);
+        letter-spacing: map.get(map.get($text-presets, 4), letter-spacing);
+      }
+    }
+
+    &__all {
+      display: none;
+
+      &-top {
+        display: block;
+        cursor: pointer;
+        border: 2px solid map.get($colors, black);
+        padding: 13px 36px;
+        color: map.get($colors, black);
+        font: map.get(map.get($text-presets, 7), font);
+        letter-spacing: map.get(map.get($text-presets, 7), letter-spacing);
+        text-align: center;
+        text-decoration: none;
+      }
+    }
+  }
+
+  .footer {
+    &__menu {
+      & ul {
+        gap: 32px;
+      }
+    }
+  }
+}
